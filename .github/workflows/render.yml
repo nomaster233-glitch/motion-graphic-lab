@@ -1,0 +1,48 @@
+
+name: Render Motion Graphic
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Prepare output folder
+        run: mkdir -p out
+
+      - name: Ensure Remotion browser
+        run: npx remotion browser ensure
+
+      - name: Render MP4
+        run: |
+          npx remotion render \
+            src/index.ts \
+            MainVideo \
+            out/video.mp4
+
+      - name: Upload rendered video
+        uses: actions/upload-artifact@v4
+        with:
+          name: motion-graphic-video
+          path: out/video.mp4
+          retention-days: 7
+          
