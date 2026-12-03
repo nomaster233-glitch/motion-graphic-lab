@@ -32,12 +32,8 @@ jobs:
         run: npx remotion browser ensure
 
       - name: Render MP4
-        run: |
-          npx remotion render \
-            src/index.ts \
-            MainVideo \
-            out/video.mp4
-
+        run: npx remotion render src/index.ts MainVideo out/video.mp4
+        
       - name: Upload rendered video
         uses: actions/upload-artifact@v4
         with:
